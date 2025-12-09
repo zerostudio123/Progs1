@@ -18,85 +18,31 @@ namespace ConsoleApp1
             Console.InputEncoding = Encoding.Unicode;
             Console.OutputEncoding = Encoding.Unicode;
             int userNumber;
-            string number = ""; 
-                
+            string number = "";
+            int DegreeOfSimplicity = 2;
+
             Console.Write("Введите число: ");
             userNumber = Convert.ToInt32(Console.ReadLine());
             int startUserNumber = userNumber;
-            Console.WriteLine(userNumber);
+            
             if (userNumber == 0)
             {
                 Console.WriteLine("На ноль делить нельзя!");
                 return;
             }
-            while (userNumber % 2 == 0)
+            while (userNumber > 1)
             {
-                userNumber /= 2;
-                Console.WriteLine("2" + "|" + userNumber);
-                number += $"2 * ";
-            }
-            while (userNumber % 3 == 0)
-            {
-                userNumber /= 3;
-                Console.WriteLine("3" + "|" + userNumber);
-                number += $" 3 * ";
-            }
-            while (userNumber % 5 == 0)
-            {
-                userNumber /= 5;
-                Console.WriteLine("5" + "|" + userNumber);
-                number += $"5 * ";
-            }
-            while (userNumber % 7 == 0)
-            {
-                userNumber /= 7;
-                Console.WriteLine("7" + "|" + userNumber);
-                number += $"7 * ";
-            }
-            while (userNumber % 11 == 0)
-            {
-                userNumber /= 11;    
-                Console.WriteLine("11" + "|" + userNumber);
-                number += $" 11 * ";
-            }
-            while (userNumber % 13 == 0)
-            {
-                userNumber /= 13;
-                Console.WriteLine("13" + "|" + userNumber);
-                number += $" 13 * ";
-            }
-            while (userNumber % 17 == 0)
-            {
-                userNumber /= 17;
-                Console.WriteLine("17" + "|" + userNumber);
-                number += $" 17 * ";
-            }
-            while (userNumber % 19 == 0)
-            {
-                userNumber /= 19;
-                Console.WriteLine("19" + "|" + userNumber);
-                number += $" 19 * ";
-            }
-            while (userNumber % 23 == 0)
-            {
-                userNumber /= 23;
-                Console.WriteLine("23" + "|" + userNumber);
-                number += $" 23 * ";
-            }
-            while (userNumber % 29 == 0)
-            {
-                userNumber /= 29;
-                Console.WriteLine("29" + "|" + userNumber);
-                number += $" 29 * ";
-            }
-            while (userNumber % 31 == 0)
-            {
-                userNumber /= 31;
-                Console.WriteLine("31" + "|" + userNumber);
-                number += $" 31 * ";
+                while (userNumber % DegreeOfSimplicity == 0)
+                {
+                    userNumber /= DegreeOfSimplicity;
+                    number += $" {DegreeOfSimplicity} * ";
+                    Console.WriteLine(DegreeOfSimplicity + "|" + userNumber);
+                }
+                DegreeOfSimplicity++;
+                
             }
             number += $"{userNumber}";
             Console.WriteLine($"{startUserNumber} = {number}");
         }
-    }                       
+    }
 }
